@@ -67,13 +67,28 @@ def index():
     })
 
 
+def with_counts(sb, events):
+    """Attach registered_count/seats_left using ONE registrations query."""
+    counts = {}
+    for reg in rows(sb.table("registrations").select("event_id").execute()):
+        eid = str(reg.get("event_id"))
+        counts[eid] = counts.get(eid, 0) + 1
+    for event in events:
+        count = counts.get(str(event.get("id")), 0)
+        event["registered_count"] = count
+        capacity = event.get("capacity")
+        event["seats_left"] = max(capacity - count, 0) if capacity is not None else None
+    return events
+
+
 @app.get("/api/events")
 def list_events():
     try:
-        result = get_supabase().table("events").select("*").execute()
+        sb = get_supabase()
+        events = rows(sb.table("events").select("*").execute())
+        return jsonify(with_counts(sb, events))
     except Exception as exc:
         return jsonify({"error": str(exc)}), 500
-    return jsonify(rows(result))
 
 
 @app.get("/api/events/<event_id>")
@@ -88,7 +103,7 @@ def event_detail(event_id):
     data = rows(result)
     if not data:
         return jsonify({"error": "Event not found"}), 404
-    return jsonify(data[0])
+    return jsonify(with_counts(get_supabase(), data)[0])
 
 
 @app.post("/api/registrations")
