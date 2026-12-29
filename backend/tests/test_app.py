@@ -53,6 +53,13 @@ def test_registration_flow():
     assert len(c.get("/api/events/e1/registrations?organizer_id=org1").get_json()) == 1
     assert c.get("/api/events/e1/registrations?organizer_id=other").status_code == 403
 
+def test_events_include_registered_count():
+    c = client()
+    c.post("/api/registrations", json={"user_id": "u1", "event_id": "e1"})
+    event = c.get("/api/events").get_json()[0]
+    assert event["registered_count"] == 1 and event["seats_left"] == 0
+    assert c.get("/api/events/e1").get_json()["registered_count"] == 1
+
 def test_cors():
     r = client().get("/api/events", headers={"Origin": "https://example.com"})
     assert r.headers.get("Access-Control-Allow-Origin") in ("*", "https://example.com")
