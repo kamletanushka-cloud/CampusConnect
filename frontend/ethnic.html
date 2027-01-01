@@ -132,15 +132,18 @@ footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padd
 }
 
 @media(max-width:700px){.hero-grid>*{min-width:0}.hero-copy,.search{max-width:100%;box-sizing:border-box}h1{font-size:clamp(38px,11vw,48px)}}
-</style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="campus-life.html" class="">Campus Life</a><a href="ethnic.html" class="on">Ethnic Day</a></div><div class="roles" id="roles"><button data-role="student" class="on">Student</button><button data-role="organizer">Organizer</button><button data-role="admin">Admin</button></div></div></nav><main><section><div class="wrap">
+</style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="campus-life.html" class="">Campus Life</a><a href="ethnic.html" class="on">Ethnic Day</a></div><div class="roles" id="userChip"></div></div></nav><main><section><div class="wrap">
 <div class="section-head"><div class="no">Featured</div><h2>Ethnic <span class="serif">day</span></h2><p class="note">The garba night, the outfits, the people. Tap the photo to see it full size.</p></div>
-<div class="ethnic"><div class="ethnic-main" style="border:1.5px solid var(--ink);border-radius:26px"><img class="zoomable" src="assets/ethnic-posed.jpg" alt="Tanushka and her friend group in ethnic outfits at a campus fest" style="width:100%;max-height:78vh;object-fit:cover;display:block"><div class="caption"><div class="box"><h3>The group</h3><p>Ethnic day · 2026</p></div><a class="arrow" href="events.html" aria-label="See events" style="text-decoration:none;color:var(--ink)">↗</a></div></div>
-</div></div></section></main><footer><div class="wrap foot"><div><h2>Campus<span class="serif">Connect</span></h2><p style="margin-top:16px">Built by Tanushka Kamle · IIPS DAVV Indore<br>Flask + Supabase backend · Live event registrations</p></div><p>Ethnic Day photography: Tanushka's friend group.<br>Other photography: real student-life images selected for this redesign.</p></div></footer><div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div><div class="lightbox" id="lightbox"><img alt="Full size photo"></div><div id="toast"></div><script>
+<div class="ethnic"><div class="ethnic-main" style="border:1.5px solid var(--ink);border-radius:26px"><img class="zoomable" src="assets/ethnic-posed.jpg" alt="Tanushka and friends in ethnic outfits at a campus fest" style="width:100%;max-height:78vh;object-fit:cover;display:block"><div class="caption"><div class="box"><h3>The group</h3><p>Ethnic day · 2026</p></div><a class="arrow" href="events.html" aria-label="See events" style="text-decoration:none;color:var(--ink)">↗</a></div></div>
+</div></div></section></main><footer><div class="wrap foot"><div><h2>Campus<span class="serif">Connect</span></h2><p style="margin-top:16px">Built by Tanushka Kamle · IIPS DAVV Indore<br>Flask + Supabase backend · Live event registrations</p></div></div></footer><div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div><div class="lightbox" id="lightbox"><img alt="Full size photo"></div><div id="toast"></div><script>
 const API="https://campusconnect-l87k.onrender.com";
-const DEMO_STUDENT="de000000-0000-4000-8000-000000000003";
-const DEMO_ORGANIZER="de000000-0000-4000-8000-000000000001";
+const SESSION=JSON.parse(localStorage.getItem("campusconnect_session")||"null");
+if(!SESSION||!SESSION.token){location.replace("login.html")}
+const ME=SESSION?SESSION.user:{role:"student",id:"",name:""};
+const DEMO_STUDENT=ME.id;
+const DEMO_ORGANIZER=ME.id;
 const CACHE_KEY="campusconnect_cache_v3";
-let role="student",filter="all",query=(new URLSearchParams(location.search).get("q")||"").toLowerCase(),events=[],myRegs=[],loaded=false,loadError=false;
+let role=ME.role,filter="all",query=(new URLSearchParams(location.search).get("q")||"").toLowerCase(),events=[],myRegs=[],loaded=false,loadError=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cleanTitle=t=>String(t||"Untitled event").replace(/^Demo:\s*/i,"");
@@ -159,7 +162,7 @@ const CATS=[
 const POOL=["assets/tech-hackathon.jpg","assets/tech-pair.jpg","assets/event-03.jpg","assets/event-06.jpg","assets/event-09.jpg","assets/event-12.jpg","assets/event-15.jpg","assets/event-18.jpg","assets/event-21.jpg","assets/event-24.jpg","assets/tech-workshop.jpg","assets/event-01.jpg","assets/event-04.jpg","assets/event-07.jpg","assets/event-10.jpg","assets/event-13.jpg","assets/event-16.jpg","assets/event-19.jpg","assets/event-22.jpg","assets/event-25.jpg","assets/tech-coding.jpg","assets/event-02.jpg","assets/event-05.jpg","assets/event-08.jpg","assets/event-11.jpg","assets/event-14.jpg","assets/event-17.jpg","assets/event-20.jpg","assets/event-23.jpg","assets/event-26.jpg"];
 const catOf=e=>{for(const [re,label,color] of CATS)if(re.test(e.title||""))return{label,color};return{label:"Campus Event",color:"var(--sage)"}};
 function toast(msg,err){const t=$("toast");t.textContent=msg;t.className=err?"show err":"show";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",3400)}
-async function api(path,opts){const r=await fetch(API+path,opts);const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed ("+r.status+")"));return data}
+async function api(path,opts){opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{"Authorization":"Bearer "+SESSION.token});const r=await fetch(API+path,opts);if(r.status===401){localStorage.removeItem("campusconnect_session");location.replace("login.html");throw new Error("Session expired, please log in again")}const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed ("+r.status+")"));return data}
 function heroStats(){
  const open=events.filter(e=>statusOf(e)==="open").length;
  const totalRegs=events.reduce((s,e)=>s+(count(e)||0),0);
@@ -174,7 +177,7 @@ const HERO={
 student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"Workshops, hackathons, fests and the days everyone talks about later. Real seats, real registrations, one click to join."],
 organizer:["Organizer view",'Your events, <span class="serif">beautifully</span> managed.',"Track registrations, watch seats fill, and see exactly who is coming."],
 admin:["Admin view",'The whole campus, <span class="serif">at a glance.</span>',"Every event, every organizer, every registration. One calm overview."]};
-function setRole(r){role=r;document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===r));
+function setRole(r){role=r;
  if($("heroEyebrow"))$("heroEyebrow").textContent=HERO[r][0];if($("heroTitle"))$("heroTitle").innerHTML=HERO[r][1];if($("heroSub"))$("heroSub").textContent=HERO[r][2];
  if($("searchWrap"))$("searchWrap").style.display=r==="student"?"flex":"none";render()}
 function card(e,i){const c=catOf(e),st=statusOf(e),mine=myIds().has(e.id),n=count(e),left=seatsLeft(e);
@@ -206,25 +209,26 @@ function render(){if($("heroStats"))heroStats();const app=$("app");if(!app)retur
  app.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>register(b));
  app.querySelectorAll("[data-participants]").forEach(b=>b.onclick=()=>participants(b.dataset.participants))}
 async function register(btn){const id=btn.dataset.reg;btn.disabled=true;btn.textContent="Registering…";
- try{await api("/api/registrations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:DEMO_STUDENT,event_id:id})});
+ try{await api("/api/registrations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_id:id})});
  myRegs.push({event_id:id});const e=events.find(x=>x.id===id);if(e&&typeof e.registered_count==="number")e.registered_count++;
  saveCache();render();toast("You're in! See you at "+cleanTitle(e&&e.title))}
  catch(err){btn.disabled=false;btn.textContent="Register now ↗";toast(err.message,true);if(/already/i.test(err.message)){myRegs.push({event_id:id});render()}}}
 async function participants(eventId){const e=events.find(x=>x.id===eventId);
  $("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>'+esc(cleanTitle(e&&e.title))+'</h3><p class="sub">Loading participants…</p>';
  $("modalBg").classList.add("open");
- try{const regs=await api("/api/events/"+eventId+"/registrations?organizer_id="+DEMO_ORGANIZER);
+ try{const regs=await api("/api/events/"+eventId+"/registrations");
  $("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>'+esc(cleanTitle(e&&e.title))+'</h3><p class="sub">'+regs.length+' registered · capacity '+esc(e&&e.capacity)+'</p>'+(regs.length?regs.map(r=>'<div class="p-row"><b>Student '+esc(String(r.user_id||"").slice(-4))+'</b><span>'+(r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"Registered")+'</span></div>').join(""):'<p class="sub">No registrations yet.</p>')}
  catch(err){$("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>Couldn\'t load</h3><p class="sub">'+esc(err.message)+'</p>'}}
 function closeModal(){$("modalBg").classList.remove("open")}
 $("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+const chip=$("userChip");if(chip){chip.innerHTML='<span style="padding:8px 6px 8px 14px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em">'+esc(ME.role)+'</span><button id="logoutBtn">Log out</button>';$("logoutBtn").onclick=()=>{localStorage.removeItem("campusconnect_session");localStorage.removeItem(CACHE_KEY);location.replace("login.html")}}
+setRole(ME.role);
 if($("search"))$("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();if(role==="student")render()});
 if($("searchBtn"))$("searchBtn").onclick=()=>{const q=$("search").value.trim();location.href="events.html"+(q?"?q="+encodeURIComponent(q):"")};
 function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({events,myRegs,at:Date.now()}))}catch(e){}}
 function loadCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(c&&Array.isArray(c.events)&&c.events.length){events=c.events;myRegs=c.myRegs||[];if($("liveDot"))$("liveDot").textContent="Showing saved events · refreshing live data…";return true}}catch(e){}return false}
-async function load(){try{const [ev,regs]=await Promise.all([api("/api/events"),api("/api/me/registrations?user_id="+DEMO_STUDENT).catch(()=>myRegs)]);
+async function load(){try{const [ev,regs]=await Promise.all([api("/api/events"),ME.role==="student"?api("/api/me/registrations"):Promise.resolve([]).catch(()=>myRegs)]);
  events=Array.isArray(ev)?ev:[];myRegs=Array.isArray(regs)?regs:[];loaded=true;loadError=false;saveCache();
  if($("liveDot"))$("liveDot").textContent="● Live from the CampusConnect API · "+events.length+" events";render()}
  catch(err){if(!events.length){loadError=true;render()}else if($("liveDot"))$("liveDot").textContent="Showing saved events · live refresh failed"}}
