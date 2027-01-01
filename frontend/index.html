@@ -132,16 +132,34 @@ footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padd
 }
 
 @media(max-width:700px){.hero-grid>*{min-width:0}.hero-copy,.search{max-width:100%;box-sizing:border-box}h1{font-size:clamp(38px,11vw,48px)}}
+
+/* Final un-slop pass */
+.search{border-radius:14px}.search button{border-radius:9px}
+.reg,.view,.chips button,.roles,.roles button{border-radius:10px}
+.stats{gap:0;border-top:2px solid var(--ink);margin-top:34px}
+.stat{background:transparent!important;border:0;border-right:1.5px solid var(--ink);border-radius:0;padding:20px 22px 6px;text-align:left}
+.stat:last-child{border-right:0}
+.stat b{font-family:"Instrument Serif";font-weight:400}
+.stat span{font-family:"Space Mono";text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.card{border-radius:18px}
+.card:nth-child(3n+1) .card-photo{height:215px}
+.card:nth-child(3n+2) .card-photo{height:150px}
+.card:nth-child(3n) .card-photo{height:185px}
+@media(min-width:981px){.grid .card:first-child{grid-column:span 2}.grid .card:first-child .card-photo{height:260px}}
+.ticker{overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--butter);margin-top:34px}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;padding:10px 0;font-family:"Space Mono";font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:700px){.stat{border-right:0;border-bottom:1px solid rgba(46,42,38,.25);padding:14px 4px}.stats{grid-template-columns:1fr 1fr}}
 </style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="on">Home</a><a href="events.html" class="">Events</a><a href="campus-life.html" class="">Campus Life</a><a href="ethnic.html" class="">Ethnic Day</a></div><div class="roles" id="userChip"></div></div></nav><header class="hero"><div class="wrap"><div class="hero-frame">
 <div class="hero-top"><span>CampusConnect</span><span>Indore</span></div>
 <div class="hero-grid"><div class="hero-copy"><div>
 <div class="eyebrow" id="heroEyebrow">Campus events, live</div>
 <h1 id="heroTitle">Campus life, <span class="serif">in colour.</span></h1>
-<p id="heroSub">Workshops, hackathons, fests and the days everyone talks about later. Real seats, real registrations, one click to join.</p>
+<p id="heroSub">From Room 204 lectures to garba nights at IIPS DAVV, Indore. Every workshop, hackathon and fest, with real seats you can actually book.</p>
 <div class="search" id="searchWrap"><input id="search" type="search" placeholder="Search hackathon, Python, design…" autocomplete="off"><button id="searchBtn">Search</button></div>
 </div><div class="live" id="liveDot">Connecting to live events…</div></div>
 <div class="hero-photo"><img src="assets/hero.jpg" alt="Students walking and laughing together on campus"></div></div>
-<div class="stats" id="heroStats"></div></div></div></header>
+<div class="stats" id="heroStats"></div></div></div><div class="ticker" aria-hidden="true"><div class="ticker-track"><span>IIPS DAVV Indore · Ethnic Day · Hackathons · Garba Night · Workshops · Campus Life ·&nbsp;</span><span>IIPS DAVV Indore · Ethnic Day · Hackathons · Garba Night · Workshops · Campus Life ·&nbsp;</span></div></div></header>
 <section><div class="wrap"><div class="manifesto"><p class="big">Not another <span class="serif">template.</span> A campus, remembered.</p><p class="copy">CampusConnect began as a college project with a Flask and Supabase backend. This redesign gives it the identity it deserved: muted pastels, editorial type, and real student life instead of stock photo sameness. Student, Organizer and Admin views stay fully wired to the live API.</p></div></div></section><footer><div class="wrap foot"><div><h2>Campus<span class="serif">Connect</span></h2><p style="margin-top:16px">Built by Tanushka Kamle · IIPS DAVV Indore<br>Flask + Supabase backend · Live event registrations</p></div></div></footer><div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div><div class="lightbox" id="lightbox"><img alt="Full size photo"></div><div id="toast"></div><script>
 const API="https://campusconnect-l87k.onrender.com";
 const SESSION=JSON.parse(localStorage.getItem("campusconnect_session")||"null");
@@ -181,7 +199,7 @@ function heroStats(){
  $("heroStats").innerHTML=stats.map(([n,l])=>'<div class="stat"><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>').join("");
 }
 const HERO={
-student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"Workshops, hackathons, fests and the days everyone talks about later. Real seats, real registrations, one click to join."],
+student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"From Room 204 lectures to garba nights at IIPS DAVV, Indore. Every workshop, hackathon and fest, with real seats you can actually book."],
 organizer:["Organizer view",'Your events, <span class="serif">beautifully</span> managed.',"Track registrations, watch seats fill, and see exactly who is coming."],
 admin:["Admin view",'The whole campus, <span class="serif">at a glance.</span>',"Every event, every organizer, every registration. One calm overview."]};
 function setRole(r){role=r;

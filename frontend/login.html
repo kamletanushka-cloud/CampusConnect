@@ -142,6 +142,24 @@ footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padd
 .login-card button:disabled{opacity:.6}
 .demo{margin-top:24px;background:var(--cream);border:1.5px solid var(--ink);border-radius:18px;padding:16px;font-size:14px;line-height:1.7}
 .err{color:#8c1d18;font-weight:700;margin-top:14px;min-height:20px}
+
+/* Final un-slop pass */
+.search{border-radius:14px}.search button{border-radius:9px}
+.reg,.view,.chips button,.roles,.roles button{border-radius:10px}
+.stats{gap:0;border-top:2px solid var(--ink);margin-top:34px}
+.stat{background:transparent!important;border:0;border-right:1.5px solid var(--ink);border-radius:0;padding:20px 22px 6px;text-align:left}
+.stat:last-child{border-right:0}
+.stat b{font-family:"Instrument Serif";font-weight:400}
+.stat span{font-family:"Space Mono";text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.card{border-radius:18px}
+.card:nth-child(3n+1) .card-photo{height:215px}
+.card:nth-child(3n+2) .card-photo{height:150px}
+.card:nth-child(3n) .card-photo{height:185px}
+@media(min-width:981px){.grid .card:first-child{grid-column:span 2}.grid .card:first-child .card-photo{height:260px}}
+.ticker{overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--butter);margin-top:34px}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;padding:10px 0;font-family:"Space Mono";font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:700px){.stat{border-right:0;border-bottom:1px solid rgba(46,42,38,.25);padding:14px 4px}.stats{grid-template-columns:1fr 1fr}}
 </style></head><body><main class="login-wrap"><form class="login-card" id="loginForm">
 <div class="eyebrow">CampusConnect</div><h1>Welcome <span class="serif">back.</span></h1>
 <p>Log in with your own ID. Students, organizers and admins each see only what belongs to them.</p>

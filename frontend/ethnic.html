@@ -132,6 +132,24 @@ footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padd
 }
 
 @media(max-width:700px){.hero-grid>*{min-width:0}.hero-copy,.search{max-width:100%;box-sizing:border-box}h1{font-size:clamp(38px,11vw,48px)}}
+
+/* Final un-slop pass */
+.search{border-radius:14px}.search button{border-radius:9px}
+.reg,.view,.chips button,.roles,.roles button{border-radius:10px}
+.stats{gap:0;border-top:2px solid var(--ink);margin-top:34px}
+.stat{background:transparent!important;border:0;border-right:1.5px solid var(--ink);border-radius:0;padding:20px 22px 6px;text-align:left}
+.stat:last-child{border-right:0}
+.stat b{font-family:"Instrument Serif";font-weight:400}
+.stat span{font-family:"Space Mono";text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.card{border-radius:18px}
+.card:nth-child(3n+1) .card-photo{height:215px}
+.card:nth-child(3n+2) .card-photo{height:150px}
+.card:nth-child(3n) .card-photo{height:185px}
+@media(min-width:981px){.grid .card:first-child{grid-column:span 2}.grid .card:first-child .card-photo{height:260px}}
+.ticker{overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--butter);margin-top:34px}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;padding:10px 0;font-family:"Space Mono";font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:700px){.stat{border-right:0;border-bottom:1px solid rgba(46,42,38,.25);padding:14px 4px}.stats{grid-template-columns:1fr 1fr}}
 </style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="campus-life.html" class="">Campus Life</a><a href="ethnic.html" class="on">Ethnic Day</a></div><div class="roles" id="userChip"></div></div></nav><main><section><div class="wrap">
 <div class="section-head"><div class="no">Featured</div><h2>Ethnic <span class="serif">day</span></h2><p class="note">The garba night, the outfits, the people. Tap the photo to see it full size.</p></div>
 <div class="ethnic"><div class="ethnic-main" style="border:1.5px solid var(--ink);border-radius:26px"><img class="zoomable" src="assets/ethnic-posed.jpg" alt="Tanushka and friends in ethnic outfits at a campus fest" style="width:100%;max-height:78vh;object-fit:cover;display:block"><div class="caption"><div class="box"><h3>The group</h3><p>Ethnic day · 2026</p></div><a class="arrow" href="events.html" aria-label="See events" style="text-decoration:none;color:var(--ink)">↗</a></div></div>
@@ -174,7 +192,7 @@ function heroStats(){
  $("heroStats").innerHTML=stats.map(([n,l])=>'<div class="stat"><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>').join("");
 }
 const HERO={
-student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"Workshops, hackathons, fests and the days everyone talks about later. Real seats, real registrations, one click to join."],
+student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"From Room 204 lectures to garba nights at IIPS DAVV, Indore. Every workshop, hackathon and fest, with real seats you can actually book."],
 organizer:["Organizer view",'Your events, <span class="serif">beautifully</span> managed.',"Track registrations, watch seats fill, and see exactly who is coming."],
 admin:["Admin view",'The whole campus, <span class="serif">at a glance.</span>',"Every event, every organizer, every registration. One calm overview."]};
 function setRole(r){role=r;
