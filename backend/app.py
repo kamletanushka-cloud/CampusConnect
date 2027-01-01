@@ -1,7 +1,10 @@
 """CampusConnect backend — Flask + Supabase.
 
-No authentication/authorization (per project brief). CORS allows any origin
-so any frontend URL can fetch from this backend.
+Login + role authorization: student / organizer / admin accounts log in at
+POST /api/auth/login and receive a signed token. Every /api route except
+login requires that token, and each role can only reach its own data:
+students register and see their own registrations, organizers see attendees
+only for their own events, admins see everything.
 
 Tables:
   users(id uuid, email text, role text)
@@ -16,9 +19,16 @@ Endpoints:
   GET  /api/me/registrations?user_id=...  a user's registrations
   GET  /api/events/<id>/registrations?organizer_id=...  attendee list
 """
+import base64
+import hashlib
+import hmac
+import json
 import os
+import time
+from functools import wraps
 
-from flask import Flask, jsonify, request
+from flask import Flask, g, jsonify, request
+from werkzeug.security import check_password_hash, generate_password_hash
 from flask_cors import CORS
 
 try:
@@ -48,6 +58,101 @@ def get_supabase():
     return _supabase
 
 
+# --- Login accounts -------------------------------------------------------
+# Demo accounts for the college project. Passwords are stored hashed, never
+# in plain text. In production these move to Supabase Auth + RLS policies.
+# Override any password/secret via environment variables on Render.
+AUTH_SECRET = os.environ.get("AUTH_SECRET", "campusconnect-dev-secret-change-me")
+ACCOUNTS = {
+    "student@campusconnect.app": {
+        "id": "de000000-0000-4000-8000-000000000003",
+        "name": "Demo Student",
+        "role": "student",
+        "password_hash": generate_password_hash(
+            os.environ.get("STUDENT_PASSWORD", "student123")),
+    },
+    "organizer@campusconnect.app": {
+        "id": "de000000-0000-4000-8000-000000000001",
+        "name": "Demo Organizer",
+        "role": "organizer",
+        "password_hash": generate_password_hash(
+            os.environ.get("ORGANIZER_PASSWORD", "organizer123")),
+    },
+    "admin@campusconnect.app": {
+        "id": "de000000-0000-4000-8000-000000000002",
+        "name": "Campus Admin",
+        "role": "admin",
+        "password_hash": generate_password_hash(
+            os.environ.get("ADMIN_PASSWORD", "admin123")),
+    },
+}
+
+
+def make_token(account, email):
+    payload = {"sub": account["id"], "email": email, "name": account["name"],
+               "role": account["role"], "exp": int(time.time()) + 12 * 3600}
+    body = base64.urlsafe_b64encode(
+        json.dumps(payload).encode()).decode().rstrip("=")
+    sig = hmac.new(AUTH_SECRET.encode(), body.encode(),
+                   hashlib.sha256).hexdigest()
+    return body + "." + sig
+
+
+def read_token(token):
+    try:
+        body, sig = token.rsplit(".", 1)
+        expected = hmac.new(AUTH_SECRET.encode(), body.encode(),
+                            hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, expected):
+            return None
+        payload = json.loads(base64.urlsafe_b64decode(
+            body + "=" * (-len(body) % 4)))
+        if payload.get("exp", 0) < time.time():
+            return None
+        return payload
+    except Exception:
+        return None
+
+
+def require_role(*roles):
+    def decorator(view):
+        @wraps(view)
+        def wrapped(*args, **kwargs):
+            header = request.headers.get("Authorization", "")
+            token = header[7:] if header.startswith("Bearer ") else ""
+            user = read_token(token)
+            if not user:
+                return jsonify({"error": "Login required"}), 401
+            if roles and user.get("role") not in roles:
+                return jsonify(
+                    {"error": "Your role cannot access this"}), 403
+            g.user = user
+            return view(*args, **kwargs)
+        return wrapped
+    return decorator
+
+
+@app.post("/api/auth/login")
+def login():
+    body = request.get_json(silent=True) or {}
+    email = str(body.get("email", "")).strip().lower()
+    account = ACCOUNTS.get(email)
+    if not account or not check_password_hash(
+            account["password_hash"], str(body.get("password", ""))):
+        return jsonify({"error": "Wrong email or password"}), 401
+    return jsonify({
+        "token": make_token(account, email),
+        "user": {"id": account["id"], "email": email,
+                 "name": account["name"], "role": account["role"]},
+    })
+
+
+@app.get("/api/auth/me")
+@require_role()
+def me():
+    return jsonify(g.user)
+
+
 def rows(result):
     return getattr(result, "data", None) or []
 
@@ -61,8 +166,9 @@ def index():
             "GET /api/events",
             "GET /api/events/<id>",
             "POST /api/registrations",
-            "GET /api/me/registrations?user_id=<uuid>",
-            "GET /api/events/<id>/registrations?organizer_id=<uuid>",
+            "POST /api/auth/login",
+            "GET /api/me/registrations (student token)",
+            "GET /api/events/<id>/registrations (organizer/admin token)",
         ],
     })
 
@@ -82,6 +188,7 @@ def with_counts(sb, events):
 
 
 @app.get("/api/events")
+@require_role()
 def list_events():
     try:
         sb = get_supabase()
@@ -92,6 +199,7 @@ def list_events():
 
 
 @app.get("/api/events/<event_id>")
+@require_role()
 def event_detail(event_id):
     try:
         result = (
@@ -107,9 +215,10 @@ def event_detail(event_id):
 
 
 @app.post("/api/registrations")
+@require_role("student")
 def create_registration():
     body = request.get_json(silent=True) or {}
-    user_id = body.get("user_id")
+    user_id = g.user["sub"]  # from token, never trusted from client
     event_id = body.get("event_id")
     if not user_id or not event_id:
         return jsonify({"error": "user_id and event_id are required"}), 400
@@ -145,10 +254,9 @@ def create_registration():
 
 
 @app.get("/api/me/registrations")
+@require_role("student")
 def my_registrations():
-    user_id = request.args.get("user_id")
-    if not user_id:
-        return jsonify({"error": "user_id query parameter is required"}), 400
+    user_id = g.user["sub"]
     try:
         result = (
             get_supabase().table("registrations").select("*")
@@ -160,8 +268,9 @@ def my_registrations():
 
 
 @app.get("/api/events/<event_id>/registrations")
+@require_role("organizer", "admin")
 def event_registrations(event_id):
-    organizer_id = request.args.get("organizer_id")
+    organizer_id = g.user["sub"] if g.user["role"] == "organizer" else None
     sb = get_supabase()
     try:
         event = rows(sb.table("events").select("*").eq("id", event_id).execute())
