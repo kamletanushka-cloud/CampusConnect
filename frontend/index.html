@@ -114,7 +114,8 @@ footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padd
 .lightbox.open{display:grid}.lightbox img{max-width:96vw;max-height:92vh;border-radius:18px;border:2px solid var(--cream)}
 .zoomable{cursor:zoom-in}
 .navlinks a.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-</style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="on">Home</a><a href="ethnic.html" class="">Ethnic Day</a><a href="campus-life.html" class="">Campus Life</a><a href="events.html" class="">Events</a></div><div class="roles" id="roles"><button data-role="student" class="on">Student</button><button data-role="organizer">Organizer</button><button data-role="admin">Admin</button></div></div></nav><header class="hero"><div class="wrap"><div class="hero-frame">
+.ethnic-main{overflow:hidden}.ethnic-main img{transition:transform .6s ease}.ethnic-main:hover img{transform:scale(1.04)}
+</style></head><body><nav><div class="wrap navin"><a class="logo" href="index.html"><span class="mark">C</span><span>CampusConnect</span></a><div class="navlinks"><a href="index.html" class="on">Home</a><a href="events.html" class="">Events</a><a href="campus-life.html" class="">Campus Life</a><a href="ethnic.html" class="">Ethnic Day</a></div><div class="roles" id="roles"><button data-role="student" class="on">Student</button><button data-role="organizer">Organizer</button><button data-role="admin">Admin</button></div></div></nav><header class="hero"><div class="wrap"><div class="hero-frame">
 <div class="hero-top"><span>CampusConnect</span><span>Indore</span></div>
 <div class="hero-grid"><div class="hero-copy"><div>
 <div class="eyebrow" id="heroEyebrow">Campus events, live</div>
@@ -145,8 +146,8 @@ const CATS=[
 [/cloud|devops|kubernetes|docker/i,"Cloud","var(--powder)"],
 [/career|founder|pitch|startup|business/i,"Career","var(--butter)"],
 [/git|github|open source|collaboration/i,"Open Source","var(--sage)"]];
-const PHOTOS={"Hackathon":"assets/tech-hackathon.jpg","AI & ML":"assets/tech-coding.jpg","Tech & Code":"assets/tech-workshop.jpg","Design":"assets/courtyard.jpg","Cloud":"assets/tech-pair.jpg","Career":"assets/lawn-duo.jpg","Open Source":"assets/tech-pair.jpg","Campus Event":"assets/guitar.jpg"};
-const catOf=e=>{for(const [re,label,color] of CATS)if(re.test(e.title||""))return{label,color,photo:PHOTOS[label]};return{label:"Campus Event",color:"var(--sage)",photo:PHOTOS["Campus Event"]}};
+const POOL=["assets/tech-hackathon.jpg","assets/tech-pair.jpg","assets/event-03.jpg","assets/event-06.jpg","assets/event-09.jpg","assets/event-12.jpg","assets/event-15.jpg","assets/event-18.jpg","assets/event-21.jpg","assets/event-24.jpg","assets/tech-workshop.jpg","assets/event-01.jpg","assets/event-04.jpg","assets/event-07.jpg","assets/event-10.jpg","assets/event-13.jpg","assets/event-16.jpg","assets/event-19.jpg","assets/event-22.jpg","assets/event-25.jpg","assets/tech-coding.jpg","assets/event-02.jpg","assets/event-05.jpg","assets/event-08.jpg","assets/event-11.jpg","assets/event-14.jpg","assets/event-17.jpg","assets/event-20.jpg","assets/event-23.jpg","assets/event-26.jpg"];
+const catOf=e=>{for(const [re,label,color] of CATS)if(re.test(e.title||""))return{label,color};return{label:"Campus Event",color:"var(--sage)"}};
 function toast(msg,err){const t=$("toast");t.textContent=msg;t.className=err?"show err":"show";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",3400)}
 async function api(path,opts){const r=await fetch(API+path,opts);const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed ("+r.status+")"));return data}
 function heroStats(){
