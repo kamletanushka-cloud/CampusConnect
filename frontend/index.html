@@ -172,7 +172,7 @@ function card(e,i){const c=catOf(e),st=statusOf(e),mine=myIds().has(e.id),n=coun
  const btn=mine?'<button class="reg done" disabled>✓ You\'re registered</button>':st==="closed"?'<button class="reg" disabled>Registration closed</button>':st==="full"?'<button class="reg" disabled>House full</button>':'<button class="reg" data-reg="'+esc(e.id)+'">Register now ↗</button>';
  const seats=n===null?'<div class="seats-row"><span>Capacity</span><b>'+esc(e.capacity)+' seats</b></div>'
  :'<div class="seats-row"><span>'+n+' registered</span><span>'+(left>0?left+' seats left':'No seats left')+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
- return '<article class="card" style="animation-delay:'+Math.min(i*45,540)+'ms"><div class="card-photo"><img src="'+c.photo+'" alt="'+esc(c.label)+' event photo" loading="lazy"><span class="cat">'+esc(c.label)+'</span><span class="badge">'+st+'</span></div><div class="card-body"><h3>'+esc(cleanTitle(e.title))+'</h3><div class="meta">On campus · '+esc(e.capacity)+' seats</div><div class="seats">'+seats+btn+'</div></div></article>'}
+ return '<article class="card" style="animation-delay:'+Math.min(i*45,540)+'ms"><div class="card-photo"><img src="'+POOL[i%POOL.length]+'" alt="'+esc(c.label)+' event photo" loading="lazy"><span class="cat">'+esc(c.label)+'</span><span class="badge">'+st+'</span></div><div class="card-body"><h3>'+esc(cleanTitle(e.title))+'</h3><div class="meta">On campus · '+esc(e.capacity)+' seats</div><div class="seats">'+seats+btn+'</div></div></article>'}
 function filtered(){return events.filter(e=>{const st=statusOf(e);
  if(filter==="open"&&st!=="open")return false;
  if(filter==="filling"&&!(st==="open"&&seatsLeft(e)!==null&&seatsLeft(e)<=Math.max(3,e.capacity*.25)))return false;
