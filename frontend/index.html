@@ -1,403 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CampusConnect — Discover campus events</title>
-<meta name="description" content="CampusConnect: discover campus events, register in one click, switch Student / Organizer / Admin views.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,550&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect — Campus life, in colour</title>
+<meta name="description" content="Discover campus events, register in one click, and switch Student, Organizer and Admin views.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#14102e;--muted:#6b6785;--bg:#f6f5fb;--card:#fff;--violet:#6d28d9;--pink:#db2777;--mint:#059669;--amber:#d97706;--line:#e7e4f2;--shadow:0 18px 45px -18px rgba(67,56,202,.28)}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-button{font-family:inherit;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:14px 0 auto;z-index:50}
-.nav-inner{max-width:1240px;margin:0 auto;padding:10px 14px 10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(20,16,46,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#fff;box-shadow:0 20px 50px -20px rgba(20,16,46,.6)}
-@media(max-width:1280px){nav{inset:12px 12px auto}}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px}
-.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#818cf8,#c084fc 55%,#f472b6);display:grid;place-items:center;font-family:Fraunces,serif;font-size:19px;color:#fff;box-shadow:0 8px 20px -6px rgba(192,132,252,.8)}
-.roles{display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}
-.roles button{border:0;background:transparent;color:rgba(255,255,255,.75);font-weight:600;font-size:13.5px;padding:8px 18px;border-radius:999px;transition:.3s}
-.roles button.on{background:#fff;color:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
-@media(max-width:560px){.logo span{display:none}.roles button{padding:8px 13px;font-size:13px}}
-.hero{position:relative;overflow:hidden;background:#120e2e;color:#fff;padding:158px 0 92px;border-radius:0 0 44px 44px}
-.aurora{position:absolute;inset:0;pointer-events:none}
-.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 14s ease-in-out infinite alternate}
-.aurora i:nth-child(1){width:560px;height:560px;background:#4f46e5;top:-240px;left:-120px}
-.aurora i:nth-child(2){width:480px;height:480px;background:#a21caf;top:-160px;right:-80px;animation-delay:-4s}
-.aurora i:nth-child(3){width:420px;height:420px;background:#db2777;bottom:-260px;left:38%;opacity:.5;animation-delay:-8s}
-.aurora i:nth-child(4){width:300px;height:300px;background:#0ea5e9;bottom:-140px;right:22%;opacity:.45;animation-delay:-2s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
-.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 85%);mask-image:linear-gradient(180deg,#000 30%,transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:2}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c7d2fe;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px}
-.eyebrow b{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-h1{font-family:Fraunces,serif;font-weight:650;font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.02em;margin:26px 0 18px;max-width:840px}
-h1 em{font-style:italic;font-weight:550;background:linear-gradient(92deg,#a5b4fc,#e879f9 55%,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{color:rgba(255,255,255,.78);font-size:17px;line-height:1.65;max-width:560px}
-.searchbar{margin-top:38px;display:flex;gap:10px;max-width:680px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:999px;padding:7px;transition:.3s}
-.searchbar:focus-within{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);box-shadow:0 0 0 5px rgba(165,180,252,.18)}
-.searchbar input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:16px;padding:0 18px;font-family:inherit}
-.searchbar input::placeholder{color:rgba(255,255,255,.55)}
-.searchbar button{border:0;border-radius:999px;padding:13px 26px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(92deg,#6366f1,#a855f7,#ec4899);background-size:180% 100%;transition:.35s}
-.searchbar button:hover{background-position:90% 0;transform:translateY(-1px)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
-.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);border-radius:20px;padding:16px 22px;min-width:150px}
-.hstat b{font-family:Fraunces,serif;font-size:32px;font-weight:650;display:block;line-height:1}
-.hstat span{font-size:12.5px;color:rgba(255,255,255,.68);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.live-dot{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:16px;font-weight:500;min-height:16px}
-main{padding:44px 0 90px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
-.chips button{border:1.5px solid var(--line);background:#fff;color:var(--muted);font-weight:600;font-size:13.5px;padding:9px 18px;border-radius:999px;transition:.25s}
-.chips button:hover{border-color:#c4b5fd;color:var(--violet);transform:translateY(-1px)}
-.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:30px 0 20px;flex-wrap:wrap}
-.section-head h2{font-family:Fraunces,serif;font-size:clamp(28px,4vw,40px);font-weight:650;letter-spacing:-.015em}
-.section-head h2 em{font-style:italic;color:var(--violet)}
-.section-head span{color:var(--muted);font-size:14px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 6px 24px -14px rgba(20,16,46,.18);transition:transform .35s cubic-bezier(.2,.8,.25,1.2),box-shadow .35s;animation:rise .6s both;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.card-top{height:118px;position:relative;padding:18px;display:flex;align-items:flex-start;justify-content:space-between;color:#fff;overflow:hidden;flex:none}
-.card-top::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-110px}
-.card-top::before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;border:26px solid rgba(255,255,255,.13);left:-50px;bottom:-90px}
-.cat-icon{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;position:relative;z-index:1}
-.cat-icon svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.badge{position:relative;z-index:1;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink)}
-.badge.open{color:var(--mint)}.badge.full{color:var(--amber)}.badge.closed{color:#9a96ad}
-.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.cat-label{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--violet)}
-.card h3{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:7px 0 10px}
-.meta{color:var(--muted);font-size:13.5px;font-weight:500}
-.seats{margin-top:auto;padding-top:18px}
-.seats-row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
-.seats-row b{color:var(--ink)}
-.bar{height:8px;border-radius:99px;background:#efecf8;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar.hot i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
-.reg-btn{margin-top:16px;width:100%;border:0;border-radius:999px;padding:14px;font-size:15px;font-weight:700;color:#fff;background:var(--ink);transition:.3s}
-.reg-btn:hover:not(:disabled){background:linear-gradient(92deg,#4338ca,#7c3aed,#db2777);transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(124,58,237,.65)}
-.reg-btn:disabled{background:#eceaf4;color:#a09cb4;cursor:not-allowed}
-.reg-btn.done{background:#ecfdf5;color:var(--mint);border:1.5px solid #a7f3d0}
-.reg-btn.loading{opacity:.65;pointer-events:none}
-.myregs{background:linear-gradient(120deg,#1e1b4b,#4c1d95 60%,#831843);color:#fff;border-radius:30px;padding:30px;position:relative;overflow:hidden}
-.myregs::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(232,121,249,.25);filter:blur(60px);right:-90px;top:-150px}
-.myregs h2{font-family:Fraunces,serif;font-size:30px;font-weight:650;position:relative;z-index:1}
-.myregs h2 em{font-style:italic;color:#f0abfc}
-.count-pill{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 10px;border-radius:999px;background:#fff;color:var(--ink);font-family:Inter,sans-serif;font-size:16px;font-weight:800;vertical-align:4px;margin-left:8px}
-.reg-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
-.reg-chip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 17px;font-size:14px;font-weight:600;animation:rise .5s both}
-.reg-chip i{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none}
-.myregs .empty{color:rgba(255,255,255,.72);margin-top:14px;position:relative;z-index:1;font-size:15px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:8px 26px;box-shadow:0 6px 24px -14px rgba(20,16,46,.14);overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:18px 12px 12px;border-bottom:1.5px solid var(--line)}
-td{padding:16px 12px;border-bottom:1px solid #f0eef7;font-size:14.5px;font-weight:500;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tbody tr{transition:.2s}tbody tr:hover{background:#faf9ff}
-td.title{font-weight:700}
-.status{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
-.status.open{background:#ecfdf5;color:var(--mint)}.status.closed{background:#f1f0f6;color:#9a96ad}.status.full{background:#fff7ed;color:var(--amber)}
-.mini-bar{width:110px;height:7px;border-radius:99px;background:#efecf8;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:9px}
-.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#ec4899);border-radius:99px}
-.view-btn{border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;transition:.25s;white-space:nowrap}
-.view-btn:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-1px)}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 6px 24px -14px rgba(20,16,46,.14);animation:rise .55s both}
-.stat b{font-family:Fraunces,serif;font-size:40px;font-weight:650;display:block;line-height:1.05}
-.stat span{color:var(--muted);font-size:13px;font-weight:600}
-.stat .grad{background:linear-gradient(92deg,#4338ca,#a855f7,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-.skel{border-radius:26px;background:#fff;border:1px solid var(--line);overflow:hidden}
-.skel div{background:linear-gradient(100deg,#efecf8 40%,#f8f7fd 50%,#efecf8 60%);background-size:220% 100%;animation:shimmer 1.3s infinite}
-@keyframes shimmer{to{background-position:-120% 0}}
-.state{text-align:center;padding:70px 24px;background:#fff;border:1.5px dashed #d8d2ee;border-radius:30px}
-.state h3{font-family:Fraunces,serif;font-size:30px;font-weight:650;margin-bottom:10px}
-.state p{color:var(--muted);line-height:1.65;max-width:460px;margin:0 auto 22px}
-.state button{border:0;border-radius:999px;padding:13px 30px;font-weight:700;color:#fff;background:linear-gradient(92deg,#4338ca,#db2777)}
-.spinner{width:46px;height:46px;margin:0 auto 20px;border-radius:50%;border:4px solid #e7e4f2;border-top-color:var(--violet);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.modal-bg{position:fixed;inset:0;background:rgba(18,14,46,.55);backdrop-filter:blur(8px);z-index:80;display:none;place-items:center;padding:18px}
-.modal-bg.open{display:grid}
-.modal{background:#fff;border-radius:28px;max-width:620px;width:100%;max-height:84vh;overflow:auto;padding:30px;animation:pop .35s cubic-bezier(.2,.9,.3,1.25)}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.modal h3{font-family:Fraunces,serif;font-size:27px;font-weight:650;padding-right:40px}
-.modal .sub{color:var(--muted);font-size:14px;margin:6px 0 18px}
-.close-x{float:right;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:17px;transition:.25s}
-.close-x:hover{transform:rotate(90deg);border-color:var(--pink);color:var(--pink)}
-.p-row{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid #f0eef7;font-size:14px}
-.p-row b{font-weight:600}.p-row span{color:var(--muted)}
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:90;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;padding:15px 24px;border-radius:999px;box-shadow:0 24px 50px -16px rgba(20,16,46,.55);transition:.45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
-#toast.show{transform:translate(-50%,0)}
-#toast.err{background:#991b1b}
-footer{padding:34px 0 46px;color:var(--muted);font-size:13.5px;text-align:center;font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--cream:#FAF3E7;--sage:#A8C3A0;--blush:#E8B4B8;--butter:#F2D492;--powder:#A9C6DE;--lilac:#C3B2DB;--peach:#F4C6A5;--ink:#2E2A26;--paper:#FFFDF8;--line:rgba(46,42,38,.18)}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
+.mono{font-family:"Space Mono",monospace}.serif{font-family:"Instrument Serif",serif;font-weight:400}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.04em;font-size:21px;text-decoration:none;color:var(--ink)}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:"Instrument Serif";font-size:24px}
+.navlinks{display:flex;gap:28px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.navlinks a{color:var(--ink);text-decoration:none}.roles{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--paper)}
+.roles button{border:0;background:transparent;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.roles button.on{background:var(--ink);color:var(--cream)}
+.hero{padding:34px 0 0}.hero-frame{background:var(--sage);border-radius:36px;padding:28px;position:relative;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;gap:20px;font-family:"Space Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:space-between;min-height:620px;padding:18px 6px 6px}
+.eyebrow{font-family:"Space Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:34px;height:1.5px;background:var(--ink)}
+h1{font-size:clamp(58px,8.2vw,122px);line-height:.88;letter-spacing:-.065em;text-transform:uppercase;font-weight:900;margin:24px 0}
+h1 .serif{text-transform:none;letter-spacing:-.03em;font-size:1.04em}
+.hero-copy p{font-size:18px;line-height:1.55;max-width:520px;font-weight:600}
+.search{margin-top:30px;display:flex;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:6px;max-width:620px;box-shadow:6px 6px 0 var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 18px;font-size:16px;color:var(--ink)}
+.search button{border:0;background:var(--ink);color:var(--cream);border-radius:999px;padding:14px 24px;font-weight:800}
+.hero-photo{position:relative;min-height:620px;border-radius:28px;overflow:hidden;background:var(--blush)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-tag{position:absolute;left:18px;bottom:18px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;padding:9px 14px;font-family:"Space Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);border-radius:28px;overflow:hidden;margin:26px 0 0;background:var(--paper)}
+.stat{padding:24px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat b{font-family:"Instrument Serif";font-size:52px;font-weight:400;line-height:1;display:block}
+.stat span{font-family:"Space Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.stat:nth-child(1){background:var(--butter)}.stat:nth-child(2){background:var(--blush)}.stat:nth-child(3){background:var(--powder)}.stat:nth-child(4){background:var(--lilac)}
+.live{font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:14px 4px 0}
+section{padding:88px 0}.section-head{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:end;margin-bottom:34px}
+.section-head .no{font-family:"Space Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-bottom:14px}
+h2{font-size:clamp(42px,6vw,82px);line-height:.92;letter-spacing:-.055em;text-transform:uppercase;font-weight:900}
+h2 .serif{text-transform:none;letter-spacing:-.02em}
+.section-head .note{max-width:260px;line-height:1.5;font-weight:600;padding-bottom:8px}
+.ethnic{background:var(--blush);border-radius:40px;padding:34px}
+.ethnic-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.ethnic-main,.ethnic-side{border-radius:28px;overflow:hidden;position:relative;border:1.5px solid var(--ink)}
+.ethnic-main img{width:100%;height:640px;object-fit:cover}.ethnic-side img{width:100%;height:640px;object-fit:cover}
+.caption{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:end;gap:14px}
+.caption .box{background:var(--cream);border:1.5px solid var(--ink);border-radius:20px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.caption h3{font-size:30px;letter-spacing:-.04em;text-transform:uppercase}.caption p{font-family:"Space Mono";font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-top:5px}
+.arrow{width:58px;height:58px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:var(--butter);display:grid;place-items:center;font-size:25px;box-shadow:4px 4px 0 var(--ink)}
+.life-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.life{border-radius:28px;overflow:hidden;position:relative;border:1.5px solid var(--ink);min-height:360px}
+.life img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.life:hover img{transform:scale(1.045)}
+.life span{position:absolute;z-index:2;left:16px;bottom:16px;background:var(--cream);border:1.5px solid var(--ink);padding:8px 12px;border-radius:999px;font-family:"Space Mono";font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.life.a{grid-column:span 5;height:560px}.life.b{grid-column:span 4;height:560px}.life.c{grid-column:span 3;height:560px}
+.life.d{grid-column:span 7;height:460px}.life.e{grid-column:span 5;height:460px}
+.events-band{background:var(--powder);border-radius:40px;padding:34px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.chips button{border:1.5px solid var(--ink);background:var(--cream);border-radius:999px;padding:10px 17px;font-weight:800;font-size:13px}
+.chips button.on{background:var(--ink);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 var(--ink);transition:.25s;animation:rise .55s both}
+.card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card-top{min-height:150px;padding:20px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid var(--ink);position:relative;overflow:hidden}
+.card-top:after{content:"";position:absolute;width:170px;height:170px;border:1.5px solid rgba(46,42,38,.35);border-radius:50%;right:-65px;bottom:-105px}
+.cat{font-family:"Space Mono";font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.badge{position:relative;z-index:1;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;padding:6px 11px;font-family:"Space Mono";font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.card-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:25px;line-height:1.05;letter-spacing:-.04em;margin-bottom:12px}
+.meta{font-weight:600;color:rgba(46,42,38,.68);font-size:14px}
+.seats{margin-top:auto;padding-top:24px}.seats-row{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.bar{height:9px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--cream)}.bar i{display:block;height:100%;background:var(--ink)}
+.reg{margin-top:16px;width:100%;border:1.5px solid var(--ink);border-radius:999px;padding:14px;background:var(--ink);color:var(--cream);font-weight:900;transition:.2s}
+.reg:hover:not(:disabled){background:var(--butter);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.reg:disabled{opacity:.55;cursor:not-allowed}.reg.done{background:var(--sage);color:var(--ink);opacity:1}
+.myregs{background:var(--ink);color:var(--cream);border-radius:34px;padding:32px;margin-bottom:24px}
+.myregs h3{font-size:38px;letter-spacing:-.045em;text-transform:uppercase}.myregs h3 .serif{text-transform:none}
+.reg-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.reg-chip{border:1px solid rgba(250,243,231,.45);border-radius:999px;padding:10px 15px;font-weight:700}
+.empty{margin-top:14px;color:rgba(250,243,231,.75);font-weight:600}
+.panel{background:var(--paper);border:1.5px solid var(--ink);border-radius:28px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;font-family:"Space Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:20px;border-bottom:1.5px solid var(--ink)}
+td{padding:18px 20px;border-bottom:1px solid var(--line);font-weight:600}td.title{font-weight:900}
+.status{border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-family:"Space Mono";font-size:10px;text-transform:uppercase}
+.view{border:1.5px solid var(--ink);background:var(--butter);border-radius:999px;padding:9px 15px;font-weight:900}
+.state{background:var(--paper);border:1.5px dashed var(--ink);border-radius:30px;padding:64px 24px;text-align:center}
+.state h3{font-size:38px;letter-spacing:-.04em}.state p{max-width:480px;margin:12px auto 22px;line-height:1.6;font-weight:600}
+.state button{border:1.5px solid var(--ink);background:var(--butter);border-radius:999px;padding:13px 26px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+.skel{height:340px;border:1.5px solid var(--ink);border-radius:26px;background:linear-gradient(100deg,var(--cream) 40%,#fff 50%,var(--cream) 60%);background-size:220% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-120% 0}}
+.manifesto{background:var(--lilac);border-radius:40px;padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.manifesto p.big{font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-.045em;font-weight:900;text-transform:uppercase}
+.manifesto p.big .serif{text-transform:none}.manifesto .copy{font-size:18px;line-height:1.65;font-weight:600}
+footer{background:var(--ink);color:var(--cream);border-radius:40px 40px 0 0;padding:56px 0 34px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot h2{color:var(--cream)}
+.foot p{color:rgba(250,243,231,.72);font-weight:600;line-height:1.6;max-width:420px}
+.modal-bg{position:fixed;inset:0;background:rgba(46,42,38,.55);backdrop-filter:blur(7px);z-index:90;display:none;place-items:center;padding:18px}.modal-bg.open{display:grid}
+.modal{background:var(--cream);border:1.5px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);max-width:620px;width:100%;max-height:84vh;overflow:auto;padding:30px}
+.modal h3{font-size:32px;letter-spacing:-.04em;padding-right:44px}.modal .sub{margin:8px 0 18px;font-weight:600;color:rgba(46,42,38,.68)}
+.close{float:right;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--blush);font-size:17px}
+.p-row{display:flex;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);font-weight:700}.p-row span{color:rgba(46,42,38,.62)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:100;background:var(--ink);color:var(--cream);border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(46,42,38,.35);padding:15px 22px;border-radius:999px;font-weight:800;transition:.4s;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}#toast.err{background:#9B2C2C}
+@media(max-width:980px){.navlinks{display:none}.hero-grid,.ethnic-grid,.manifesto{grid-template-columns:1fr}.hero-copy{min-height:auto}.hero-photo{min-height:520px}.grid{grid-template-columns:repeat(2,1fr)}.life.a,.life.b,.life.c,.life.d,.life.e{grid-column:span 6}.section-head{grid-template-columns:1fr}.section-head .note{max-width:520px}}
+@media(max-width:640px){.wrap{padding:0 14px}.navin{height:64px}.logo span{display:none}.roles button{padding:7px 10px;font-size:10px}.hero-frame,.ethnic,.events-band{padding:18px;border-radius:28px}.hero-top span:last-child{display:none}h1{font-size:58px}.hero-photo{min-height:440px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:18px}.stat b{font-size:40px}section{padding:58px 0}.ethnic-main img,.ethnic-side img{height:460px}.grid{grid-template-columns:1fr}.life.a,.life.b,.life.c,.life.d,.life.e{grid-column:span 12;height:420px}.manifesto{padding:30px}.search button{padding:13px 17px}.caption h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
+</style></head>
 <body>
-<nav><div class="nav-inner">
-  <div class="logo"><div class="logo-mark">C</div><span>CampusConnect</span></div>
-  <div class="roles" id="roles">
-    <button data-role="student" class="on">Student</button>
-    <button data-role="organizer">Organizer</button>
-    <button data-role="admin">Admin</button>
-  </div>
+<nav><div class="wrap navin">
+<a class="logo" href="#top"><span class="mark">C</span><span>CampusConnect</span></a>
+<div class="navlinks"><a href="#ethnic">Ethnic Day</a><a href="#life">Campus life</a><a href="#events">Events</a></div>
+<div class="roles" id="roles"><button data-role="student" class="on">Student</button><button data-role="organizer">Organizer</button><button data-role="admin">Admin</button></div>
 </div></nav>
-<header class="hero">
-  <div class="aurora"><i></i><i></i><i></i><i></i></div>
-  <div class="wrap">
-    <span class="eyebrow"><b></b> Campus events, live</span>
-    <h1 id="heroTitle">Discover events<br>you'll <em>actually</em> show up to.</h1>
-    <p class="sub" id="heroSub">Workshops, hackathons, meetups and masterclasses across campus — real seats, real registrations, one click to join.</p>
-    <div class="searchbar" id="searchWrap">
-      <input id="search" type="search" placeholder="Search Python, hackathon, design…" autocomplete="off">
-      <button id="searchBtn">Search</button>
-    </div>
-    <div class="hero-stats" id="heroStats"></div>
-    <div class="live-dot" id="liveDot"></div>
-  </div>
-</header>
-<main><div class="wrap" id="app"></div></main>
-<footer>CampusConnect · MCA project · Flask + Supabase backend · Designed in Google Stitch</footer>
-<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
-<div id="toast"></div>
+
+<header class="hero" id="top"><div class="wrap"><div class="hero-frame">
+<div class="hero-top"><span>CampusConnect · MCA Project</span><span>Indore · Est. on campus</span></div>
+<div class="hero-grid">
+<div class="hero-copy"><div>
+<div class="eyebrow" id="heroEyebrow">Campus events, live</div>
+<h1 id="heroTitle">Campus life, <span class="serif">in colour.</span></h1>
+<p id="heroSub">Workshops, hackathons, fests and the days everyone talks about later — real seats, real registrations, one click to join.</p>
+<div class="search" id="searchWrap"><input id="search" type="search" placeholder="Search hackathon, Python, design…" autocomplete="off"><button id="searchBtn">Search</button></div>
+</div><div class="live" id="liveDot">Connecting to live events…</div></div>
+<div class="hero-photo"><img src="assets/hero.jpg" alt="Students walking and laughing together on campus"><span class="photo-tag">Real students · Real campus</span></div>
+</div>
+<div class="stats" id="heroStats"></div>
+</div></div></header>
+
+<main>
+<section id="ethnic"><div class="wrap">
+<div class="section-head"><div class="no">01 / Featured</div><h2>Ethnic <span class="serif">day</span></h2><p class="note">The garba night, the outfits, the people. This is the campus memory the events page exists for.</p></div>
+<div class="ethnic"><div class="ethnic-grid">
+<div class="ethnic-main"><img src="assets/ethnic-candid.jpg" alt="Tanushka and friends laughing together at a garba night in ethnic outfits">
+<div class="caption"><div class="box"><h3>Garba night</h3><p>Featured campus moment</p></div><button class="arrow" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})" aria-label="See events">↗</button></div></div>
+<div class="ethnic-side"><img src="assets/ethnic-posed.jpg" alt="Friend group posing together in ethnic outfits at a campus fest">
+<div class="caption"><div class="box"><h3>The group</h3><p>Ethnic day · 2026</p></div></div></div>
+</div></div>
+</div></section>
+
+<section id="life" style="padding-top:10px"><div class="wrap">
+<div class="section-head"><div class="no">02 / Student life</div><h2>Between <span class="serif">classes</span></h2><p class="note">Lawns, courtyards, murals and guitars — the unofficial curriculum.</p></div>
+<div class="life-grid">
+<div class="life a"><img src="assets/lawn-study.jpg" alt="Student studying on a campus lawn"><span>Lawn study</span></div>
+<div class="life b"><img src="assets/mural.jpg" alt="Indian students reading together on a bench before a mural"><span>Mural bench</span></div>
+<div class="life c"><img src="assets/guitar.jpg" alt="Students gathered around a guitar on campus steps"><span>Guitar steps</span></div>
+<div class="life d"><img src="assets/lawn-duo.jpg" alt="Two students studying on grass in spring light"><span>Spring semester</span></div>
+<div class="life e"><img src="assets/courtyard.jpg" alt="Laptop, headphones and coffee in a campus courtyard"><span>Courtyard hours</span></div>
+</div>
+</div></section>
+
+<section id="events" style="padding-top:10px"><div class="wrap">
+<div class="section-head"><div class="no">03 / Events</div><h2>What's <span class="serif">on</span></h2><p class="note">Live from the CampusConnect API. Register before the good seats disappear.</p></div>
+<div class="events-band"><div id="app"></div></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="manifesto">
+<p class="big">Not another <span class="serif">template.</span> A campus, remembered.</p>
+<p class="copy">CampusConnect began as an MCA project with a Flask and Supabase backend. This redesign gives it the identity it deserved: muted pastels, editorial type, and real student life instead of stock-photo sameness. Student, Organizer and Admin views stay fully wired to the live API.</p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap foot"><div><h2>Campus<span class="serif">Connect</span></h2><p style="margin-top:16px">Built by Tanushka Kamle · MCA, IIPS DAVV Indore<br>Flask + Supabase backend · Live event registrations</p></div>
+<p>Ethnic Day photography: Tanushka's friend group.<br>Other photography: real student-life images selected for this redesign.</p></div></footer>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div><div id="toast"></div>
 <script>
-const API = "https://campusconnect-l87k.onrender.com";
-const DEMO_STUDENT = "de000000-0000-4000-8000-000000000003";
-const DEMO_ORGANIZER = "de000000-0000-4000-8000-000000000001";
-const CACHE_KEY = "campusconnect_cache_v2";
-let role = "student", filter = "all", query = "";
-let events = [], myRegs = [], loaded = false, loadError = false;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cleanTitle = t => String(t || "Untitled event").replace(/^Demo:\s*/i, "");
-const myEventIds = () => new Set(myRegs.map(r => r.event_id));
-const count = e => (typeof e.registered_count === "number" ? e.registered_count : null);
-const seatsLeft = e => count(e) === null ? null : Math.max((e.capacity || 0) - count(e), 0);
-const isFull = e => seatsLeft(e) !== null && seatsLeft(e) <= 0 && e.status === "open";
-const statusOf = e => e.status !== "open" ? "closed" : (isFull(e) ? "full" : "open");
-const CATS = [
-  [/hackathon|competition|challenge/i, "Hackathon", "linear-gradient(125deg,#7c2d12,#ea580c 55%,#f59e0b)", '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>'],
-  [/ai|machine learning|intelligence|computer vision/i, "AI & ML", "linear-gradient(125deg,#4c1d95,#9333ea 55%,#ec4899)", '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/>'],
-  [/python|backend|api|flask|django|sql|database|data/i, "Tech & Code", "linear-gradient(125deg,#1e3a8a,#4f46e5 55%,#06b6d4)", '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 4l-3 16"/>'],
-  [/design|ui|ux|figma/i, "Design", "linear-gradient(125deg,#831843,#db2777 55%,#fb923c)", '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21c4 0 9-3.6 9-9"/>'],
-  [/cloud|devops|kubernetes|docker/i, "Cloud", "linear-gradient(125deg,#0c4a6e,#0284c7 55%,#2dd4bf)", '<path d="M7 18h10a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18z"/>'],
-  [/career|founder|pitch|startup|business/i, "Career", "linear-gradient(125deg,#713f12,#d97706 55%,#eab308)", '<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M3 13h18"/>'],
-  [/git|github|open source|collaboration/i, "Open Source", "linear-gradient(125deg,#111827,#374151 55%,#6d28d9)", '<circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5 3.4-8.4 5"/>']
-];
-const catOf = e => {
-  for (const [re, label, grad, icon] of CATS) if (re.test(e.title || "")) return {label, grad, icon};
-  return {label: "Campus Event", grad: "linear-gradient(125deg,#312e81,#6d28d9 55%,#c026d3)", icon: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
-};
-function toast(msg, err) {
-  const t = $("toast"); t.textContent = msg; t.className = err ? "show err" : "show";
-  clearTimeout(t._h); t._h = setTimeout(() => t.className = "", 3400);
+const API="https://campusconnect-l87k.onrender.com";
+const DEMO_STUDENT="de000000-0000-4000-8000-000000000003";
+const DEMO_ORGANIZER="de000000-0000-4000-8000-000000000001";
+const CACHE_KEY="campusconnect_cache_v3";
+let role="student",filter="all",query="",events=[],myRegs=[],loaded=false,loadError=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanTitle=t=>String(t||"Untitled event").replace(/^Demo:\s*/i,"");
+const myIds=()=>new Set(myRegs.map(r=>r.event_id));
+const count=e=>typeof e.registered_count==="number"?e.registered_count:null;
+const seatsLeft=e=>count(e)===null?null:Math.max((e.capacity||0)-count(e),0);
+const statusOf=e=>e.status!=="open"?"closed":(seatsLeft(e)!==null&&seatsLeft(e)<=0?"full":"open");
+const CATS=[
+[/hackathon|competition|challenge/i,"Hackathon","var(--peach)"],
+[/ai|machine learning|intelligence|computer vision/i,"AI & ML","var(--lilac)"],
+[/python|backend|api|flask|django|sql|database|data/i,"Tech & Code","var(--powder)"],
+[/design|ui|ux|figma/i,"Design","var(--blush)"],
+[/cloud|devops|kubernetes|docker/i,"Cloud","var(--powder)"],
+[/career|founder|pitch|startup|business/i,"Career","var(--butter)"],
+[/git|github|open source|collaboration/i,"Open Source","var(--sage)"]];
+const catOf=e=>{for(const [re,label,color] of CATS)if(re.test(e.title||""))return{label,color};return{label:"Campus Event",color:"var(--sage)"}};
+function toast(msg,err){const t=$("toast");t.textContent=msg;t.className=err?"show err":"show";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",3400)}
+async function api(path,opts){const r=await fetch(API+path,opts);const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed ("+r.status+")"));return data}
+function heroStats(){
+ const open=events.filter(e=>statusOf(e)==="open").length;
+ const totalRegs=events.reduce((s,e)=>s+(count(e)||0),0);
+ const seats=events.reduce((s,e)=>s+(seatsLeft(e)||0),0);
+ const mine=events.filter(e=>e.organizer_id===DEMO_ORGANIZER);
+ const stats=role==="student"?[[events.length,"Events on campus"],[open,"Open to join"],[myRegs.length,"My registrations"],[seats||"—","Seats left"]]
+ :role==="organizer"?[[mine.length,"My events"],[mine.reduce((s,e)=>s+(count(e)||0),0),"Registrations"],[open,"Open events"],[events.length,"Campus total"]]
+ :[[events.length,"Total events"],[new Set(events.map(e=>e.organizer_id)).size,"Organizers"],[totalRegs,"Registrations"],[open,"Open now"]];
+ $("heroStats").innerHTML=stats.map(([n,l])=>'<div class="stat"><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>').join("");
 }
-async function api(path, opts) {
-  const r = await fetch(API + path, opts);
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || ("Request failed (" + r.status + ")"));
-  return data;
-}
-
-function heroStats() {
-  const open = events.filter(e => statusOf(e) === "open").length;
-  const totalRegs = events.reduce((s, e) => s + (count(e) || 0), 0);
-  const seats = events.reduce((s, e) => s + (seatsLeft(e) || 0), 0);
-  const stats = role === "student"
-    ? [[events.length, "Events on campus"], [open, "Open to join"], [myRegs.length, "My registrations"], [seats || "—", "Seats left"]]
-    : role === "organizer"
-    ? [[events.filter(e => e.organizer_id === DEMO_ORGANIZER).length, "My events"], [events.filter(e => e.organizer_id === DEMO_ORGANIZER).reduce((s, e) => s + (count(e) || 0), 0), "Registrations"], [open, "Open events"], [events.length, "Campus total"]]
-    : [[events.length, "Total events"], [new Set(events.map(e => e.organizer_id)).size, "Organizers"], [totalRegs, "Registrations"], [open, "Open now"]];
-  $("heroStats").innerHTML = stats.map(([n, l]) =>
-    '<div class="hstat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join("");
-}
-const HERO = {
-  student: ["Discover events<br>you'll <em>actually</em> show up to.", "Workshops, hackathons, meetups and masterclasses across campus — real seats, real registrations, one click to join."],
-  organizer: ["Your events,<br><em>beautifully</em> managed.", "Track registrations, watch seats fill in real time, and see exactly who is coming."],
-  admin: ["The whole campus,<br>at a <em>glance</em>.", "Every event, every organizer, every registration — one calm overview."]
-};
-function setRole(r) {
-  role = r;
-  document.querySelectorAll("#roles button").forEach(b => b.classList.toggle("on", b.dataset.role === r));
-  $("heroTitle").innerHTML = HERO[r][0];
-  $("heroSub").textContent = HERO[r][1];
-  $("searchWrap").style.display = r === "student" ? "flex" : "none";
-  render();
-}
-function skeletons() {
-  return '<div class="grid">' + Array.from({length: 6}, () =>
-    '<div class="skel"><div style="height:118px"></div><div style="height:20px;margin:22px 22px 10px;border-radius:8px"></div><div style="height:14px;margin:0 22px 10px;width:55%;border-radius:8px"></div><div style="height:8px;margin:26px 22px 14px;border-radius:99px"></div><div style="height:46px;margin:0 22px 22px;border-radius:999px"></div></div>').join("") + '</div>';
-}
-function card(e, i) {
-  const c = catOf(e), st = statusOf(e), mine = myEventIds().has(e.id);
-  const n = count(e), left = seatsLeft(e);
-  const pct = n !== null && e.capacity ? Math.min(100, Math.round(n / e.capacity * 100)) : 0;
-  const btn = mine ? '<button class="reg-btn done" disabled>✓ You\'re registered</button>'
-    : st === "closed" ? '<button class="reg-btn" disabled>Registration closed</button>'
-    : st === "full" ? '<button class="reg-btn" disabled>House full</button>'
-    : '<button class="reg-btn" data-reg="' + esc(e.id) + '">Register now →</button>';
-  const seats = n === null
-    ? '<div class="seats-row"><span>Capacity</span><b>' + esc(e.capacity) + ' seats</b></div>'
-    : '<div class="seats-row"><span><b>' + n + '</b> registered</span><span>' + (left > 0 ? '<b>' + left + '</b> seats left' : 'No seats left') + '</span></div>' +
-      '<div class="bar' + (pct >= 85 ? ' hot' : '') + '"><i style="width:' + pct + '%"></i></div>';
-  return '<article class="card" style="animation-delay:' + Math.min(i * 45, 540) + 'ms">' +
-    '<div class="card-top" style="background:' + c.grad + '"><div class="cat-icon"><svg viewBox="0 0 24 24">' + c.icon + '</svg></div>' +
-    '<span class="badge ' + st + '">' + st + '</span></div>' +
-    '<div class="card-body"><div class="cat-label">' + esc(c.label) + '</div><h3>' + esc(cleanTitle(e.title)) + '</h3>' +
-    '<div class="meta">On campus · ' + esc(e.capacity) + ' seats</div>' +
-    '<div class="seats">' + seats + btn + '</div></div></article>';
-}
-function filtered() {
-  return events.filter(e => {
-    const st = statusOf(e);
-    if (filter === "open" && st !== "open") return false;
-    if (filter === "filling" && !(st === "open" && seatsLeft(e) !== null && seatsLeft(e) <= Math.max(3, e.capacity * .25))) return false;
-    if (filter === "full" && st !== "full") return false;
-    if (filter === "closed" && st !== "closed") return false;
-    if (query && !(cleanTitle(e.title) + " " + catOf(e).label).toLowerCase().includes(query)) return false;
-    return true;
-  });
-}
-function studentView() {
-  const mine = events.filter(e => myEventIds().has(e.id));
-  const list = filtered();
-  const chips = [["all", "All events"], ["open", "Open"], ["filling", "Filling fast"], ["full", "Full"], ["closed", "Closed"]]
-    .map(([k, l]) => '<button data-filter="' + k + '" class="' + (filter === k ? "on" : "") + '">' + l + '</button>').join("");
-  return '<section class="myregs"><h2>My <em>registrations</em><span class="count-pill">' + mine.length + '</span></h2>' +
-    (mine.length ? '<div class="reg-list">' + mine.map((e, i) => '<span class="reg-chip" style="animation-delay:' + i * 60 + 'ms"><i></i>' + esc(cleanTitle(e.title)) + '</span>').join("") + '</div>'
-      : '<p class="empty">Nothing yet — grab a seat below and it will show up here.</p>') + '</section>' +
-    '<div class="section-head"><h2>All <em>events</em></h2><span>Showing ' + list.length + ' of ' + events.length + '</span></div>' +
-    '<div class="chips">' + chips + '</div>' +
-    (list.length ? '<div class="grid">' + list.map(card).join("") + '</div>'
-      : '<div class="state"><h3>Nothing matches</h3><p>Try a different search or filter — new events land here the moment organizers publish them.</p></div>');
-}
-function statCards(items) {
-  return '<div class="stat-grid">' + items.map(([n, l], i) =>
-    '<div class="stat" style="animation-delay:' + i * 70 + 'ms"><b class="' + (i === 0 ? "grad" : "") + '">' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join("") + '</div>';
-}
-function eventRows(list, organizer) {
-  return list.map(e => {
-    const st = statusOf(e), n = count(e);
-    const pct = n !== null && e.capacity ? Math.min(100, Math.round(n / e.capacity * 100)) : 0;
-    return '<tr><td class="title">' + esc(cleanTitle(e.title)) + '</td>' +
-      '<td><span class="status ' + st + '">' + st + '</span></td>' +
-      '<td>' + (n === null ? esc(e.capacity) + ' seats' : '<span class="mini-bar"><i style="width:' + pct + '%"></i></span>' + n + ' / ' + esc(e.capacity)) + '</td>' +
-      (organizer ? '<td><button class="view-btn" data-participants="' + esc(e.id) + '">View participants</button></td>' : '') + '</tr>';
-  }).join("");
-}
-function organizerView() {
-  const mine = events.filter(e => e.organizer_id === DEMO_ORGANIZER);
-  const regs = mine.reduce((s, e) => s + (count(e) || 0), 0);
-  const cap = mine.reduce((s, e) => s + (e.capacity || 0), 0);
-  return statCards([[mine.length, "Events hosted"], [regs, "Total registrations"], [cap ? Math.round(regs / cap * 100) + "%" : "—", "Average fill"], [mine.filter(e => statusOf(e) === "open").length, "Open now"]]) +
-    '<div class="section-head"><h2>My <em>events</em></h2><span>Tap a row\'s button to see who registered</span></div>' +
-    '<div class="panel"><table><thead><tr><th>Event</th><th>Status</th><th>Registrations</th><th></th></tr></thead><tbody>' +
-    eventRows(mine, true) + '</tbody></table></div>';
-}
-function adminView() {
-  const regs = events.reduce((s, e) => s + (count(e) || 0), 0);
-  return statCards([[events.length, "Total events"], [new Set(events.map(e => e.organizer_id)).size, "Organizers"], [regs, "Total registrations"], [events.filter(e => statusOf(e) === "open").length, "Open now"]]) +
-    '<div class="section-head"><h2>Every <em>event</em></h2><span>' + events.length + ' events across campus</span></div>' +
-    '<div class="panel"><table><thead><tr><th>Event</th><th>Status</th><th>Registrations</th></tr></thead><tbody>' +
-    eventRows(events, false) + '</tbody></table></div>';
-}
-function render() {
-  heroStats();
-  const app = $("app");
-  if (loadError && !events.length) {
-    app.innerHTML = '<div class="state"><h3>The server is waking up</h3><p>Free hosting sleeps when idle, so the first load can take up to a minute. Give it another try.</p><button id="retry">Try again</button></div>';
-    $("retry").onclick = () => { loadError = false; render(); load(true); };
-    return;
-  }
-  if (!loaded && !events.length) {
-    app.innerHTML = '<div class="section-head"><h2>Loading <em>events…</em></h2><span>Waking the server, one moment</span></div>' + skeletons();
-    return;
-  }
-  app.innerHTML = role === "student" ? studentView() : role === "organizer" ? organizerView() : adminView();
-  app.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { filter = b.dataset.filter; render(); });
-  app.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => register(b));
-  app.querySelectorAll("[data-participants]").forEach(b => b.onclick = () => participants(b.dataset.participants));
-}
-async function register(btn) {
-  const id = btn.dataset.reg;
-  btn.classList.add("loading"); btn.textContent = "Registering…";
-  try {
-    await api("/api/registrations", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({user_id: DEMO_STUDENT, event_id: id})});
-    myRegs.push({event_id: id});
-    const e = events.find(x => x.id === id);
-    if (e && typeof e.registered_count === "number") e.registered_count++;
-    saveCache(); render();
-    toast("You're in! See you at " + cleanTitle(e && e.title) + " 🎉");
-  } catch (err) {
-    btn.classList.remove("loading"); btn.textContent = "Register now →";
-    toast(err.message, true);
-    if (/already/i.test(err.message)) { myRegs.push({event_id: id}); render(); }
-  }
-}
-async function participants(eventId) {
-  const e = events.find(x => x.id === eventId);
-  $("modalBox").innerHTML = '<button class="close-x" onclick="closeModal()">✕</button><h3>' + esc(cleanTitle(e && e.title)) + '</h3><p class="sub">Loading participants…</p><div class="spinner"></div>';
-  $("modalBg").classList.add("open");
-  try {
-    const regs = await api("/api/events/" + eventId + "/registrations?organizer_id=" + DEMO_ORGANIZER);
-    $("modalBox").innerHTML = '<button class="close-x" onclick="closeModal()">✕</button><h3>' + esc(cleanTitle(e && e.title)) + '</h3>' +
-      '<p class="sub">' + regs.length + ' registered · capacity ' + esc(e && e.capacity) + '</p>' +
-      (regs.length ? regs.map((r, i) => '<div class="p-row"><b>Student ' + String(r.user_id || "").slice(-4) + '</b><span>' +
-        (r.created_at ? new Date(r.created_at).toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"}) : "Registered") + '</span></div>').join("")
-        : '<p class="sub">No registrations yet.</p>');
-  } catch (err) {
-    $("modalBox").innerHTML = '<button class="close-x" onclick="closeModal()">✕</button><h3>Couldn\'t load</h3><p class="sub">' + esc(err.message) + '</p>';
-  }
-}
-function closeModal() { $("modalBg").classList.remove("open"); }
-$("modalBg").addEventListener("click", e => { if (e.target === $("modalBg")) closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-document.querySelectorAll("#roles button").forEach(b => b.onclick = () => setRole(b.dataset.role));
-$("search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); if (role === "student") render(); });
-$("searchBtn").onclick = () => document.querySelector("main").scrollIntoView({behavior: "smooth"});
-
-function saveCache() {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({events, myRegs, at: Date.now()})); } catch (e) {}
-}
-function loadCache() {
-  try {
-    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-    if (c && Array.isArray(c.events) && c.events.length) {
-      events = c.events; myRegs = c.myRegs || [];
-      $("liveDot").textContent = "Showing saved events instantly · refreshing live data…";
-      return true;
-    }
-  } catch (e) {}
-  return false;
-}
-async function load(manual) {
-  try {
-    const [ev, regs] = await Promise.all([
-      api("/api/events"),
-      api("/api/me/registrations?user_id=" + DEMO_STUDENT).catch(() => myRegs)
-    ]);
-    events = Array.isArray(ev) ? ev : [];
-    myRegs = Array.isArray(regs) ? regs : [];
-    loaded = true; loadError = false;
-    saveCache();
-    $("liveDot").textContent = "● Live from the CampusConnect API · " + events.length + " events";
-    render();
-  } catch (err) {
-    if (!events.length) { loadError = true; render(); }
-    else $("liveDot").textContent = "Showing saved events · live refresh failed, will retry on reload";
-  }
-}
-loadCache();
-render();
-load();
-
-</script>
-</body>
-</html>
+const HERO={
+student:["Campus events, live",'Campus life, <span class="serif">in colour.</span>',"Workshops, hackathons, fests and the days everyone talks about later — real seats, real registrations, one click to join."],
+organizer:["Organizer view",'Your events, <span class="serif">beautifully</span> managed.',"Track registrations, watch seats fill, and see exactly who is coming."],
+admin:["Admin view",'The whole campus, <span class="serif">at a glance.</span>',"Every event, every organizer, every registration — one calm overview."]};
+function setRole(r){role=r;document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===r));
+ $("heroEyebrow").textContent=HERO[r][0];$("heroTitle").innerHTML=HERO[r][1];$("heroSub").textContent=HERO[r][2];
+ $("searchWrap").style.display=r==="student"?"flex":"none";render()}
+function card(e,i){const c=catOf(e),st=statusOf(e),mine=myIds().has(e.id),n=count(e),left=seatsLeft(e);
+ const pct=n!==null&&e.capacity?Math.min(100,Math.round(n/e.capacity*100)):0;
+ const btn=mine?'<button class="reg done" disabled>✓ You\'re registered</button>':st==="closed"?'<button class="reg" disabled>Registration closed</button>':st==="full"?'<button class="reg" disabled>House full</button>':'<button class="reg" data-reg="'+esc(e.id)+'">Register now ↗</button>';
+ const seats=n===null?'<div class="seats-row"><span>Capacity</span><b>'+esc(e.capacity)+' seats</b></div>'
+ :'<div class="seats-row"><span>'+n+' registered</span><span>'+(left>0?left+' seats left':'No seats left')+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+ return '<article class="card" style="animation-delay:'+Math.min(i*45,540)+'ms"><div class="card-top" style="background:'+c.color+'"><span class="cat">'+esc(c.label)+'</span><span class="badge">'+st+'</span></div><div class="card-body"><h3>'+esc(cleanTitle(e.title))+'</h3><div class="meta">On campus · '+esc(e.capacity)+' seats</div><div class="seats">'+seats+btn+'</div></div></article>'}
+function filtered(){return events.filter(e=>{const st=statusOf(e);
+ if(filter==="open"&&st!=="open")return false;
+ if(filter==="filling"&&!(st==="open"&&seatsLeft(e)!==null&&seatsLeft(e)<=Math.max(3,e.capacity*.25)))return false;
+ if(filter==="full"&&st!=="full")return false;
+ if(filter==="closed"&&st!=="closed")return false;
+ if(query&&!(cleanTitle(e.title)+" "+catOf(e).label).toLowerCase().includes(query))return false;
+ return true})}
+function studentView(){const mine=events.filter(e=>myIds().has(e.id)),list=filtered();
+ const chips=[["all","All events"],["open","Open"],["filling","Filling fast"],["full","Full"],["closed","Closed"]].map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?"on":"")+'">'+l+'</button>').join("");
+ return '<section class="myregs"><h3>My <span class="serif">registrations</span> · '+mine.length+'</h3>'+(mine.length?'<div class="reg-list">'+mine.map(e=>'<span class="reg-chip">● '+esc(cleanTitle(e.title))+'</span>').join("")+'</div>':'<p class="empty">Nothing yet — grab a seat below and it will show up here.</p>')+'</section><div class="chips">'+chips+'</div>'+(list.length?'<div class="grid">'+list.map(card).join("")+'</div>':'<div class="state"><h3>Nothing matches</h3><p>Try a different search or filter.</p></div>')}
+function rows(list,organizer){return list.map(e=>{const st=statusOf(e),n=count(e);
+ return '<tr><td class="title">'+esc(cleanTitle(e.title))+'</td><td><span class="status">'+st+'</span></td><td>'+(n===null?esc(e.capacity)+' seats':n+' / '+esc(e.capacity))+'</td>'+(organizer?'<td><button class="view" data-participants="'+esc(e.id)+'">View participants</button></td>':'')+'</tr>'}).join("")}
+function organizerView(){const mine=events.filter(e=>e.organizer_id===DEMO_ORGANIZER);
+ return '<div class="panel"><table><thead><tr><th>Event</th><th>Status</th><th>Registrations</th><th></th></tr></thead><tbody>'+rows(mine,true)+'</tbody></table></div>'}
+function adminView(){return '<div class="panel"><table><thead><tr><th>Event</th><th>Status</th><th>Registrations</th></tr></thead><tbody>'+rows(events,false)+'</tbody></table></div>'}
+function render(){heroStats();const app=$("app");
+ if(loadError&&!events.length){app.innerHTML='<div class="state"><h3>The server is waking up</h3><p>Free hosting sleeps when idle, so the first load can take up to a minute.</p><button id="retry">Try again</button></div>';$("retry").onclick=()=>{loadError=false;render();load()};return}
+ if(!loaded&&!events.length){app.innerHTML='<div class="grid">'+Array.from({length:6},()=>'<div class="skel"></div>').join("")+'</div>';return}
+ app.innerHTML=role==="student"?studentView():role==="organizer"?organizerView():adminView();
+ app.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+ app.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>register(b));
+ app.querySelectorAll("[data-participants]").forEach(b=>b.onclick=()=>participants(b.dataset.participants))}
+async function register(btn){const id=btn.dataset.reg;btn.disabled=true;btn.textContent="Registering…";
+ try{await api("/api/registrations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:DEMO_STUDENT,event_id:id})});
+ myRegs.push({event_id:id});const e=events.find(x=>x.id===id);if(e&&typeof e.registered_count==="number")e.registered_count++;
+ saveCache();render();toast("You're in! See you at "+cleanTitle(e&&e.title))}
+ catch(err){btn.disabled=false;btn.textContent="Register now ↗";toast(err.message,true);if(/already/i.test(err.message)){myRegs.push({event_id:id});render()}}}
+async function participants(eventId){const e=events.find(x=>x.id===eventId);
+ $("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>'+esc(cleanTitle(e&&e.title))+'</h3><p class="sub">Loading participants…</p>';
+ $("modalBg").classList.add("open");
+ try{const regs=await api("/api/events/"+eventId+"/registrations?organizer_id="+DEMO_ORGANIZER);
+ $("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>'+esc(cleanTitle(e&&e.title))+'</h3><p class="sub">'+regs.length+' registered · capacity '+esc(e&&e.capacity)+'</p>'+(regs.length?regs.map(r=>'<div class="p-row"><b>Student '+esc(String(r.user_id||"").slice(-4))+'</b><span>'+(r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"Registered")+'</span></div>').join(""):'<p class="sub">No registrations yet.</p>')}
+ catch(err){$("modalBox").innerHTML='<button class="close" onclick="closeModal()">✕</button><h3>Couldn\'t load</h3><p class="sub">'+esc(err.message)+'</p>'}}
+function closeModal(){$("modalBg").classList.remove("open")}
+$("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();if(role==="student")render()});
+$("searchBtn").onclick=()=>document.getElementById("events").scrollIntoView({behavior:"smooth"});
+function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({events,myRegs,at:Date.now()}))}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(c&&Array.isArray(c.events)&&c.events.length){events=c.events;myRegs=c.myRegs||[];$("liveDot").textContent="Showing saved events · refreshing live data…";return true}}catch(e){}return false}
+async function load(){try{const [ev,regs]=await Promise.all([api("/api/events"),api("/api/me/registrations?user_id="+DEMO_STUDENT).catch(()=>myRegs)]);
+ events=Array.isArray(ev)?ev:[];myRegs=Array.isArray(regs)?regs:[];loaded=true;loadError=false;saveCache();
+ $("liveDot").textContent="● Live from the CampusConnect API · "+events.length+" events";render()}
+ catch(err){if(!events.length){loadError=true;render()}else $("liveDot").textContent="Showing saved events · live refresh failed"}}
+loadCache();render();load();
+</script></body></html>
